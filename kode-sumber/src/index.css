@@ -1,0 +1,307 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #F4F7FB;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 1024' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3Cfilter id='blurDeep' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeGaussianBlur stdDeviation='28'/%3E%3C/filter%3E%3Cfilter id='blurMid' x='-15%25' y='-15%25' width='130%25' height='130%25'%3E%3CfeGaussianBlur stdDeviation='12'/%3E%3C/filter%3E%3ClinearGradient id='gIndigo' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1' stop-opacity='0.20'/%3E%3Cstop offset='100%25' stop-color='%233B82F6' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3ClinearGradient id='gTeal' x1='100%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310B981' stop-opacity='0.18'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3ClinearGradient id='gAmber' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23F59E0B' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%23FB923C' stop-opacity='0.04'/%3E%3C/linearGradient%3E%3ClinearGradient id='gCyan' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306B6D4' stop-opacity='0.18'/%3E%3Cstop offset='100%25' stop-color='%232563EB' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23blurDeep)'%3E%3Ccircle cx='180' cy='170' r='270' fill='url(%23gIndigo)'/%3E%3Ccircle cx='1260' cy='200' r='300' fill='url(%23gTeal)'/%3E%3Cellipse cx='760' cy='520' rx='350' ry='210' transform='rotate(-16 760 520)' fill='url(%23gCyan)'/%3E%3Ccircle cx='280' cy='860' r='280' fill='url(%23gAmber)'/%3E%3Ccircle cx='1190' cy='850' r='270' fill='url(%23gIndigo)'/%3E%3C/g%3E%3Cg filter='url(%23blurMid)'%3E%3Crect x='90' y='310' width='290' height='170' rx='85' transform='rotate(-24 235 395)' fill='url(%23gTeal)'/%3E%3Crect x='970' y='110' width='320' height='150' rx='75' transform='rotate(18 1130 185)' fill='url(%23gAmber)'/%3E%3Cpath d='M-60 670 C 260 520, 540 790, 880 610 S 1280 470, 1520 650 L 1520 1060 L -60 1060 Z' fill='url(%23gCyan)'/%3E%3Ccircle cx='540' cy='230' r='115' fill='%23818CF8' fill-opacity='0.14'/%3E%3Ccircle cx='620' cy='305' r='85' fill='%2334D399' fill-opacity='0.12'/%3E%3Crect x='840' y='630' width='250' height='250' rx='68' transform='rotate(28 965 755)' fill='url(%23gIndigo)'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg, #F8FAFC 0%, #EEF4FF 50%, #F1F5F9 100%);
+    background-size: cover, 100% 100%;
+    background-repeat: no-repeat, no-repeat;
+    background-attachment: fixed, scroll;
+    color: #0E234E;
+    overscroll-behavior: none;
+    overflow-x: clip;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes kredikaArrowSweep {
+  0% {
+    transform: translate3d(-16vw, 18vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes kredikaArrowDraw {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  2% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes kredikaArrowHeadPop {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  5% {
+    stroke-dashoffset: 100;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes kredikaSplashLabel {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kredika-splash-sweep {
+  animation: kredikaArrowSweep 1050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kredika-arrow-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: kredikaArrowDraw 950ms cubic-bezier(0.22, 1, 0.36, 1) 50ms forwards;
+}
+
+.kredika-arrow-head {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  animation: kredikaArrowHeadPop 450ms cubic-bezier(0.22, 1, 0.36, 1) 920ms forwards;
+}
+
+.kredika-splash-label {
+  animation: kredikaSplashLabel 500ms ease-out 900ms both;
+}
+
+@keyframes kredikaNavPatternMove {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-48px, -48px, 0);
+  }
+}
+
+@keyframes kredikaNavSheen {
+  0% {
+    transform: translate3d(-35%, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(35%, 0, 0);
+    opacity: 0.25;
+  }
+}
+
+.kredika-nav-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.2px, transparent 1.2px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.08) 75%, transparent 75%, transparent);
+  background-size: 24px 24px, 48px 48px;
+  animation: kredikaNavPatternMove 12s linear infinite;
+}
+
+.kredika-nav-sheen {
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(147, 197, 253, 0.22) 38%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(52, 211, 153, 0.14) 62%,
+    transparent 85%
+  );
+  animation: kredikaNavSheen 9s ease-in-out infinite alternate;
+}
+
+@keyframes kredikaParticleRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 102%, 0);
+  }
+  8% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0);
+  }
+}
+
+.kredika-blue-particle {
+  will-change: transform, opacity;
+  animation-name: kredikaParticleRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes kredikaOfflineBlink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65);
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow: 0 0 12px 2px rgba(239, 68, 68, 0.55);
+  }
+}
+
+.kredika-offline-blink {
+  animation: kredikaOfflineBlink 0.5s ease-in-out infinite;
+}
+
+@keyframes kredikaWifiOnlineSlowBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.85));
+  }
+  50% {
+    opacity: 0.22;
+    transform: scale(0.94);
+    filter: drop-shadow(0 0 1px rgba(34, 197, 94, 0.15));
+  }
+}
+
+.kredika-wifi-online-blink {
+  animation: kredikaWifiOnlineSlowBlink 2.6s ease-in-out infinite;
+}
+
+@keyframes kredikaWifiOfflineFastBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 7px rgba(239, 68, 68, 0.95));
+  }
+  50% {
+    opacity: 0.12;
+    transform: scale(0.92);
+    filter: drop-shadow(0 0 1px rgba(239, 68, 68, 0.15));
+  }
+}
+
+.kredika-wifi-offline-blink {
+  animation: kredikaWifiOfflineFastBlink 0.42s ease-in-out infinite;
+}
+
+@keyframes kredikaPageFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.kredika-page-fade-in {
+  animation: kredikaPageFadeIn 280ms ease-out;
+}
+
+@keyframes kredikaNotifNewPulse {
+  0%,
+  100% {
+    background-color: #f8fbff;
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.14);
+  }
+  50% {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+  }
+}
+
+.kredika-notif-new-pulse {
+  animation: kredikaNotifNewPulse 2s ease-in-out infinite;
+}
+
+@keyframes kredikaNotifTextPulse {
+  0%,
+  100% {
+    color: #1d4ed8;
+  }
+  50% {
+    color: #60a5fa;
+  }
+}
+
+.kredika-notif-text-pulse {
+  animation: kredikaNotifTextPulse 1.6s ease-in-out infinite;
+}
+
+[aria-modal="true"] {
+  overscroll-behavior: contain;
+}
+
+.kredika-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.kredika-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kredika-nav-pattern,
+  .kredika-nav-sheen,
+  .kredika-splash-sweep,
+  .kredika-arrow-line,
+  .kredika-arrow-head,
+  .kredika-splash-label,
+  .kredika-blue-particle,
+  .kredika-offline-blink,
+  .kredika-wifi-online-blink,
+  .kredika-wifi-offline-blink,
+  .kredika-page-fade-in,
+  .kredika-notif-new-pulse,
+  .kredika-notif-text-pulse {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+}
+
+
